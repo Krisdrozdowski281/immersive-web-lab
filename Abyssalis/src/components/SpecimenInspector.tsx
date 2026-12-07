@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { Sparkles, Eye, Crosshair } from 'lucide-react';
 import { Specimen, AnatomyHotspot } from '../data/oceanData';
+import { ExtensibleSpecimen, WorldTab } from '../worlds/types';
 import { hydrophone } from '../audio/HydrophoneEngine';
 import { rainforestAudio } from '../audio/RainforestAudioEngine';
+import { astralisAudio, glacialisAudio, vulcanisAudio } from '../audio/WorldAudioEngines';
+import { SpecimenCanvasArt } from './SpecimenCanvasArt';
 
 interface SpecimenInspectorProps {
-  specimen: Specimen;
+  specimen: Specimen | ExtensibleSpecimen;
   reversed?: boolean;
-  world?: 'ocean' | 'rainforest';
+  world?: WorldTab;
 }
 
 export const SpecimenInspector: React.FC<SpecimenInspectorProps> = ({
@@ -19,6 +22,7 @@ export const SpecimenInspector: React.FC<SpecimenInspectorProps> = ({
     specimen.hotspots[1] || specimen.hotspots[0]
   );
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const animatedVisual = 'animatedVisual' in specimen ? specimen.animatedVisual : undefined;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -36,6 +40,12 @@ export const SpecimenInspector: React.FC<SpecimenInspectorProps> = ({
     const wl = hs.wavelengthNm ?? specimen.wavelengthNm;
     if (world === 'rainforest') {
       rainforestAudio.triggerBotanicalChime(wl);
+    } else if (world === 'space') {
+      astralisAudio.triggerSpecimenChime(wl);
+    } else if (world === 'glacier') {
+      glacialisAudio.triggerSpecimenChime(wl);
+    } else if (world === 'volcano') {
+      vulcanisAudio.triggerSpecimenChime(wl);
     } else {
       hydrophone.triggerBiolumChime(wl);
     }
@@ -43,7 +53,7 @@ export const SpecimenInspector: React.FC<SpecimenInspectorProps> = ({
 
   return (
     <article className={`specimen-showcase ${reversed ? 'is-reversed' : ''}`}>
-      {/* Visual Stage with Seamless Dark-Field Photo + Precision Anatomy Hotspots */}
+      {/* Visual Stage with Seamless Dark-Field Photo or Live Animated Specimen Canvas */}
       <div
         className="specimen-stage"
         onMouseMove={handleMouseMove}
@@ -63,12 +73,16 @@ export const SpecimenInspector: React.FC<SpecimenInspectorProps> = ({
             }}
           />
 
-          <img
-            src={specimen.image}
-            alt={`${specimen.commonName} (${specimen.scientificName})`}
-            className="specimen-photo"
-            loading="lazy"
-          />
+          {animatedVisual ? (
+            <SpecimenCanvasArt visualId={animatedVisual} accentColor={specimen.accentColor} />
+          ) : (
+            <img
+              src={specimen.image}
+              alt={`${specimen.commonName} (${specimen.scientificName})`}
+              className="specimen-photo"
+              decoding="async"
+            />
+          )}
 
           {/* Subtle Optical Measurement Reticle Corners */}
           <div className="specimen-reticle-tl" />

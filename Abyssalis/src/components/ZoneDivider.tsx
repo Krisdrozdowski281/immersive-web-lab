@@ -1,14 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { OceanZone } from '../data/oceanData';
 import { ForestStratum } from '../data/rainforestData';
+import { WorldStratum } from '../worlds/types';
 
 interface ZoneDividerProps {
   zone?: OceanZone;
   stratum?: ForestStratum;
+  worldStratum?: WorldStratum;
+  codePrefix?: string;
   index: number;
 }
 
-export const ZoneDivider: React.FC<ZoneDividerProps> = ({ zone, stratum, index }) => {
+export const ZoneDivider: React.FC<ZoneDividerProps> = ({
+  zone,
+  stratum,
+  worldStratum,
+  codePrefix,
+  index,
+}) => {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -27,17 +36,43 @@ export const ZoneDivider: React.FC<ZoneDividerProps> = ({ zone, stratum, index }
     return () => observer.disconnect();
   }, []);
 
-  const id = stratum ? stratum.id : zone!.id;
-  const accentHex = stratum ? stratum.accentHex : zone!.accentHex;
-  const horizonLabel = stratum
-    ? `— ${stratum.topAltitudeM > 0 ? `${stratum.topAltitudeM} METERS ALTITUDE` : '0 METERS · SUBTERRANEAN'}`
-    : `— ${zone!.minDepth.toLocaleString()} METERS`;
-  const codeLabel = stratum ? `STRATUM 0${index + 1}` : `LAYER 0${index + 1}`;
-  const rootLabel = stratum ? stratum.latinRoot : zone!.greekRoot;
-  const name = stratum ? stratum.name : zone!.name;
-  const subtitle = stratum ? stratum.subtitle : zone!.subtitle;
-  const description = stratum ? stratum.description : zone!.description;
-  const keyFact = stratum ? stratum.keyFact : zone!.keyFact;
+  const id = worldStratum ? worldStratum.id : stratum ? stratum.id : zone!.id;
+  const accentHex = worldStratum
+    ? worldStratum.accentHex
+    : stratum
+      ? stratum.accentHex
+      : zone!.accentHex;
+  const horizonLabel = worldStratum
+    ? worldStratum.horizonLabel
+    : stratum
+      ? `— ${stratum.topAltitudeM > 0 ? `${stratum.topAltitudeM} METERS ALTITUDE` : '0 METERS · SUBTERRANEAN'}`
+      : `— ${zone!.minDepth.toLocaleString()} METERS`;
+  const codeLabel = worldStratum
+    ? `${codePrefix ?? 'HORIZON'} 0${index + 1}`
+    : stratum
+      ? `STRATUM 0${index + 1}`
+      : `LAYER 0${index + 1}`;
+  const rootLabel = worldStratum
+    ? worldStratum.rootLabel
+    : stratum
+      ? stratum.latinRoot
+      : zone!.greekRoot;
+  const name = worldStratum ? worldStratum.name : stratum ? stratum.name : zone!.name;
+  const subtitle = worldStratum
+    ? worldStratum.subtitle
+    : stratum
+      ? stratum.subtitle
+      : zone!.subtitle;
+  const description = worldStratum
+    ? worldStratum.description
+    : stratum
+      ? stratum.description
+      : zone!.description;
+  const keyFact = worldStratum
+    ? worldStratum.keyFact
+    : stratum
+      ? stratum.keyFact
+      : zone!.keyFact;
 
   return (
     <div

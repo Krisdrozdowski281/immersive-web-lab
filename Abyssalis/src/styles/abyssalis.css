@@ -2429,18 +2429,613 @@ body {
   color: #6ee7b7;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1520px) {
   .hud-zone-badge {
+    display: none;
+  }
+  .world-tab small {
     display: none;
   }
 }
 
 @media (max-width: 720px) {
-  .world-tab small {
-    display: none;
-  }
   .world-tab {
-    padding: 6px 10px;
-    font-size: 10px;
+    padding: 6px 9px;
+    font-size: 9.5px;
   }
 }
+
+/* ==========================================================================
+   MULTI-WORLD EXPANSION (ASTRALIS · GLACIALIS · VULCANIS) & EXTENSIBLE LABS
+   ========================================================================== */
+
+.hud-topbar {
+  padding: 14px 20px;
+  gap: 12px;
+}
+
+.hud-left-cluster {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.hud-controls {
+  flex-shrink: 0;
+}
+
+.hud-btn {
+  white-space: nowrap;
+}
+
+.world-switcher {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-wrap: nowrap;
+}
+
+.world-switcher::-webkit-scrollbar {
+  display: none;
+}
+
+.world-tab {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 11px;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.11em;
+}
+
+.lab-depth-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.expedition-stream {
+  padding-bottom: 110px;
+}
+
+.world-tab.is-active.is-world-ocean {
+  background: rgba(34, 211, 238, 0.16);
+  border-color: rgba(103, 232, 249, 0.52);
+  color: #e0f9ff;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.2);
+}
+
+.world-tab.is-active.is-world-rainforest {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(74, 222, 128, 0.54);
+  color: #e8fff3;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.22);
+}
+
+.world-tab.is-active.is-world-space {
+  background: rgba(245, 185, 66, 0.16);
+  border-color: rgba(245, 185, 66, 0.54);
+  color: #fef3c7;
+  box-shadow: 0 0 18px rgba(245, 185, 66, 0.2);
+}
+
+.world-tab.is-active.is-world-glacier {
+  background: rgba(125, 211, 252, 0.16);
+  border-color: rgba(125, 211, 252, 0.54);
+  color: #e0f2fe;
+  box-shadow: 0 0 18px rgba(125, 211, 252, 0.22);
+}
+
+.world-tab.is-active.is-world-volcano {
+  background: rgba(249, 115, 22, 0.18);
+  border-color: rgba(251, 146, 60, 0.58);
+  color: #ffedd5;
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.22);
+}
+
+/* Live Animated Specimen Dark-Field Canvas */
+.specimen-live-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #020408;
+}
+
+/* ASTRALIS (Space) Hero & Accents */
+.is-space-horizon .surface-horizon-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(94, 196, 212, 0.68) 32%,
+    rgba(254, 243, 199, 0.92) 50%,
+    rgba(245, 185, 66, 0.72) 68%,
+    transparent 100%
+  );
+}
+
+.is-space-horizon .surface-horizon-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(245, 185, 66, 0.22) 0%,
+    rgba(94, 196, 212, 0.12) 48%,
+    transparent 74%
+  );
+}
+
+.is-space-coord {
+  color: rgba(254, 243, 199, 0.9);
+  background: rgba(12, 16, 26, 0.54);
+  border-color: rgba(245, 185, 66, 0.28);
+}
+
+.cta-primary.is-space-cta {
+  border-color: rgba(245, 185, 66, 0.64);
+  background: linear-gradient(135deg, rgba(245, 185, 66, 0.26), rgba(94, 196, 212, 0.2));
+  box-shadow: 0 0 34px rgba(245, 185, 66, 0.18);
+}
+
+.cta-primary.is-space-cta:hover {
+  background: linear-gradient(135deg, rgba(245, 185, 66, 0.38), rgba(94, 196, 212, 0.3));
+}
+
+.scroll-plumb-line.is-space-plumb {
+  background: linear-gradient(180deg, rgba(245, 185, 66, 0.85), transparent);
+}
+
+.is-space-kicker {
+  color: #f5b942 !important;
+}
+
+.abyss-slider.is-space-slider {
+  background: linear-gradient(90deg, #5ec4d4, #f5b942, #fb923c);
+}
+
+.abyss-slider.is-space-slider::-webkit-slider-thumb {
+  border-color: #f5b942;
+  box-shadow: 0 0 14px rgba(245, 185, 66, 0.8);
+}
+
+.sonar-canvas-shell.is-space-shell {
+  border-color: rgba(245, 185, 66, 0.22);
+  background: #03060c;
+}
+
+/* GLACIALIS (Glacier) Hero & Accents */
+.is-glacier-horizon .surface-horizon-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(94, 234, 212, 0.68) 30%,
+    rgba(224, 242, 254, 0.96) 50%,
+    rgba(125, 211, 252, 0.7) 70%,
+    transparent 100%
+  );
+}
+
+.is-glacier-horizon .surface-horizon-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(125, 211, 252, 0.24) 0%,
+    rgba(94, 234, 212, 0.12) 48%,
+    transparent 74%
+  );
+}
+
+.is-glacier-coord {
+  color: rgba(224, 242, 254, 0.92);
+  background: rgba(6, 20, 34, 0.54);
+  border-color: rgba(125, 211, 252, 0.28);
+}
+
+.cta-primary.is-glacier-cta {
+  border-color: rgba(125, 211, 252, 0.66);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(94, 234, 212, 0.22));
+  box-shadow: 0 0 34px rgba(125, 211, 252, 0.2);
+}
+
+.cta-primary.is-glacier-cta:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.38), rgba(94, 234, 212, 0.32));
+}
+
+.scroll-plumb-line.is-glacier-plumb {
+  background: linear-gradient(180deg, rgba(125, 211, 252, 0.88), transparent);
+}
+
+.is-glacier-kicker {
+  color: #7dd3fc !important;
+}
+
+.abyss-slider.is-glacier-slider {
+  background: linear-gradient(90deg, #e0f2fe, #7dd3fc, #5eead4);
+}
+
+.abyss-slider.is-glacier-slider::-webkit-slider-thumb {
+  border-color: #7dd3fc;
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.85);
+}
+
+.sonar-canvas-shell.is-glacier-shell {
+  border-color: rgba(125, 211, 252, 0.24);
+  background: #02070e;
+}
+
+/* VULCANIS (Volcano) Hero & Accents */
+.is-volcano-horizon .surface-horizon-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(249, 115, 22, 0.72) 30%,
+    rgba(254, 240, 138, 0.94) 50%,
+    rgba(234, 88, 12, 0.74) 70%,
+    transparent 100%
+  );
+}
+
+.is-volcano-horizon .surface-horizon-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(249, 115, 22, 0.26) 0%,
+    rgba(251, 191, 36, 0.12) 48%,
+    transparent 74%
+  );
+}
+
+.is-volcano-coord {
+  color: rgba(254, 215, 170, 0.92);
+  background: rgba(24, 10, 8, 0.56);
+  border-color: rgba(249, 115, 22, 0.3);
+}
+
+.cta-primary.is-volcano-cta {
+  border-color: rgba(251, 146, 60, 0.68);
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.3), rgba(245, 158, 11, 0.24));
+  box-shadow: 0 0 34px rgba(249, 115, 22, 0.22);
+}
+
+.cta-primary.is-volcano-cta:hover {
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.44), rgba(245, 158, 11, 0.36));
+}
+
+.scroll-plumb-line.is-volcano-plumb {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.88), transparent);
+}
+
+.is-volcano-kicker {
+  color: #fb923c !important;
+}
+
+.abyss-slider.is-volcano-slider {
+  background: linear-gradient(90deg, #fbbf24, #f97316, #ef4444);
+}
+
+.abyss-slider.is-volcano-slider::-webkit-slider-thumb {
+  border-color: #f97316;
+  box-shadow: 0 0 14px rgba(249, 115, 22, 0.85);
+}
+
+.sonar-canvas-shell.is-volcano-shell {
+  border-color: rgba(249, 115, 22, 0.26);
+  background: #090403;
+}
+
+/* Shared Interactive World Lab Grid & Controls */
+.world-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.world-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.world-preset-btn small {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.world-preset-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.world-preset-btn.is-active.is-space-preset {
+  background: rgba(245, 185, 66, 0.14);
+  border-color: rgba(245, 185, 66, 0.5);
+  color: #fef3c7;
+}
+
+.world-preset-btn.is-active.is-glacier-preset {
+  background: rgba(125, 211, 252, 0.14);
+  border-color: rgba(125, 211, 252, 0.5);
+  color: #e0f2fe;
+}
+
+.world-preset-btn.is-active.is-volcano-preset {
+  background: rgba(249, 115, 22, 0.16);
+  border-color: rgba(251, 146, 60, 0.52);
+  color: #ffedd5;
+}
+
+.world-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.world-lab-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.world-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.world-control-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.11em;
+  color: var(--ink-muted);
+}
+
+.world-control-head strong {
+  color: var(--ink-primary);
+  font-size: 12px;
+}
+
+.world-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.world-stat-grid.is-three-col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0 18px;
+}
+
+.world-stat-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.world-stat-box span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.world-stat-box strong {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.world-verdict-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.world-verdict-box.is-habitable {
+  border-color: rgba(52, 211, 153, 0.42);
+  color: #6ee7b7;
+}
+
+.world-verdict-box.is-extreme {
+  border-color: rgba(245, 185, 66, 0.38);
+  color: #fde68a;
+}
+
+.world-verdict-box strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.world-verdict-box p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.spectrometer-svg-shell {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(2, 6, 12, 0.82);
+  margin-bottom: 16px;
+}
+
+.spectrometer-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.world-band-detail {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.world-band-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.world-band-title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.world-band-detail p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+/* Dynamic Multi-World Epilogue & Cross-World Portal Footer */
+.seabed-contour-line.is-dynamic-contour {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--epilogue-accent, #22d3ee) 50%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+.epilogue-badge.is-dynamic-badge {
+  color: var(--epilogue-accent, #22d3ee);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.epilogue-depth-monument.is-dynamic-monument span,
+.dive-log-year.is-dynamic-year {
+  color: var(--epilogue-accent, #22d3ee);
+}
+
+.cta-primary.is-dynamic-cta {
+  border-color: var(--epilogue-accent, #22d3ee);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.world-portal-footer {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--glass-border);
+  text-align: left;
+}
+
+.world-portal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.world-portal-kicker,
+.world-portal-shortcut {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.world-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 12px;
+}
+
+.world-portal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.world-portal-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--portal-accent, rgba(255, 255, 255, 0.32));
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.world-portal-name {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--portal-accent, var(--ink-muted));
+}
+
+.world-portal-card strong {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.world-portal-card small {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.world-portal-card.is-planned-card {
+  cursor: default;
+  border-style: dashed;
+  opacity: 0.72;
+}
+
+.world-portal-card.is-planned-card:hover {
+  transform: none;
+  border-color: var(--glass-border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+@media (max-width: 900px) {
+  .world-lab-grid {
+    grid-template-columns: 1fr;
+  }
+  .world-stat-grid.is-three-col {
+    grid-template-columns: 1fr;
+  }
+}
+
