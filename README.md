@@ -4,8 +4,10 @@ A collection of interactive, design-forward web experiences built with React, Ty
 
 ## Projects
 
-### 1. [Abyssalis — The Vertical Sea](./Abyssalis)
-An interactive oceanographic descent from sunlit epipelagic waters (`0 m`) to the Challenger Deep (`10,935 m`), featuring a live 60fps volumetric canvas, cursor-reactive bioluminescent plankton, procedural Web Audio hydrophone synthesizer, 3D Mariana Trench multibeam sonar, optical physics lab, and dark-field macro specimen inspector.
+### 1. [Abyssalis & Sylvanis — Dual Vertical Worlds](./Abyssalis)
+Two seamless vertical biosphere expeditions in a single app:
+- **ABYSSALIS (Ocean · `0 m → 10,935 m`)**: Epipelagic waters to the Challenger Deep with volumetric caustics, bioluminescent plankton, Web Audio hydrophone synthesizer, 3D Mariana Trench multibeam sonar, optical physics lab, and dark-field macro specimen inspector.
+- **SYLVANIS (Rainforest · `70 m → -2 m`)**: Emergent Amazonian crowns down to the mossy forest floor and subterranean mycelial rhizosphere, with volumetric sunflecks, fireflies, procedural rainforest bioacoustics, Canopy Cathedral showcase, photosynthetic light attenuation lab, and an interactive 3D Mycelial “Wood Wide Web” network.
 
 ```bash
 cd Abyssalis

@@ -2179,3 +2179,268 @@ body {
     height: 340px;
   }
 }
+
+
+/* ==========================================================================
+   DUAL-WORLD SWITCHER TABS & SYLVANIS RAINFOREST THEME
+   ========================================================================== */
+
+.hud-left-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.world-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(4, 12, 22, 0.72);
+  border: 1px solid var(--glass-border-strong);
+  backdrop-filter: blur(18px);
+}
+
+.world-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(203, 218, 234, 0.68);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.world-tab small {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  opacity: 0.72;
+}
+
+.world-tab:hover {
+  color: #ffffff;
+}
+
+.world-tab.is-active.is-ocean {
+  background: rgba(34, 211, 238, 0.16);
+  border-color: rgba(103, 232, 249, 0.52);
+  color: #e0f9ff;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.2);
+}
+
+.world-tab.is-active.is-forest {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(74, 222, 128, 0.54);
+  color: #e8fff3;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.22);
+}
+
+.hud-zone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(4, 12, 22, 0.52);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+}
+
+.hud-btn.is-forest-active {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(74, 222, 128, 0.58);
+  color: #6ee7b7;
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.2);
+}
+
+.audio-bars.is-forest-bars i {
+  background: #6ee7b7;
+}
+
+.depth-stop.is-forest-stop.is-current .depth-stop-meters {
+  color: #6ee7b7;
+}
+
+/* Rainforest Hero & Accents */
+.is-canopy-horizon .surface-horizon-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(251, 191, 36, 0.7) 30%,
+    rgba(254, 249, 195, 0.95) 50%,
+    rgba(74, 222, 128, 0.65) 70%,
+    transparent 100%
+  );
+}
+
+.is-canopy-horizon .surface-horizon-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(253, 224, 130, 0.24) 0%,
+    rgba(52, 211, 153, 0.1) 48%,
+    transparent 74%
+  );
+}
+
+.is-forest-coord {
+  color: rgba(253, 230, 138, 0.9);
+  background: rgba(8, 30, 22, 0.48);
+  border-color: rgba(74, 222, 128, 0.26);
+}
+
+.cta-primary.is-forest-cta {
+  border-color: rgba(110, 231, 183, 0.68);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(217, 119, 6, 0.24));
+  box-shadow: 0 0 36px rgba(52, 211, 153, 0.22);
+}
+
+.cta-primary.is-forest-cta:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.42), rgba(217, 119, 6, 0.34));
+  box-shadow: 0 8px 42px rgba(52, 211, 153, 0.36);
+}
+
+.scroll-plumb-line.is-forest-plumb {
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.85), transparent);
+}
+
+.is-forest-kicker {
+  color: #6ee7b7 !important;
+}
+
+.is-forest-tag {
+  color: #fbbf24 !important;
+}
+
+.abyss-slider.is-forest-slider {
+  background: linear-gradient(90deg, #2dd4bf, #4ade80, #fbbf24);
+}
+
+.abyss-slider.is-forest-slider::-webkit-slider-thumb {
+  border-color: #34d399;
+  box-shadow: 0 0 16px rgba(52, 211, 153, 0.85);
+}
+
+.canopy-band-btn {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.02);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.canopy-band-btn:hover,
+.canopy-band-btn.is-selected {
+  background: rgba(52, 211, 153, 0.08);
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+/* Canopy Cathedral Vapor Flux Overlay */
+.vent-stage.is-canopy-stage {
+  border-color: rgba(52, 211, 153, 0.26);
+}
+
+.vent-stage.is-vapor .vent-photo {
+  filter: hue-rotate(18deg) saturate(1.55) contrast(1.12) brightness(0.92);
+}
+
+.canopy-vapor-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  background: radial-gradient(
+    ellipse at 65% 28%,
+    rgba(253, 224, 130, 0.42) 0%,
+    rgba(45, 212, 191, 0.26) 36%,
+    rgba(16, 185, 129, 0.16) 66%,
+    rgba(2, 10, 7, 0.3) 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.vent-stage.is-vapor .canopy-vapor-glow {
+  opacity: 1;
+}
+
+.canopy-rh-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #fbbf24 0%, #4ade80 50%, #2dd4bf 100%);
+}
+
+.vent-tab-btn.is-forest-tab:hover,
+.vent-tab-btn.is-forest-tab.is-active {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.52);
+}
+
+.vent-tab-num.is-forest-num,
+.vent-active-metric.is-forest-metric {
+  color: #6ee7b7;
+}
+
+.seg-btn.is-active.is-forest-seg {
+  background: rgba(52, 211, 153, 0.18);
+  color: #6ee7b7;
+}
+
+.sonar-canvas-shell.is-forest-shell {
+  border-color: rgba(52, 211, 153, 0.24);
+  background: #020805;
+}
+
+.seabed-contour-line.is-forest-contour {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(74, 222, 128, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+.epilogue-badge.is-forest-badge {
+  color: #6ee7b7;
+  background: rgba(52, 211, 153, 0.08);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.epilogue-depth-monument.is-forest-monument span {
+  color: #6ee7b7;
+}
+
+.dive-log-card.is-forest-card:hover {
+  border-color: rgba(74, 222, 128, 0.4);
+}
+
+.dive-log-year.is-forest-year {
+  color: #6ee7b7;
+}
+
+@media (max-width: 980px) {
+  .hud-zone-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .world-tab small {
+    display: none;
+  }
+  .world-tab {
+    padding: 6px 10px;
+    font-size: 10px;
+  }
+}

@@ -2,15 +2,18 @@ import React, { useState } from 'react';
 import { Sparkles, Eye, Crosshair } from 'lucide-react';
 import { Specimen, AnatomyHotspot } from '../data/oceanData';
 import { hydrophone } from '../audio/HydrophoneEngine';
+import { rainforestAudio } from '../audio/RainforestAudioEngine';
 
 interface SpecimenInspectorProps {
   specimen: Specimen;
   reversed?: boolean;
+  world?: 'ocean' | 'rainforest';
 }
 
 export const SpecimenInspector: React.FC<SpecimenInspectorProps> = ({
   specimen,
   reversed = false,
+  world = 'ocean',
 }) => {
   const [activeHotspot, setActiveHotspot] = useState<AnatomyHotspot>(
     specimen.hotspots[1] || specimen.hotspots[0]
@@ -30,7 +33,12 @@ export const SpecimenInspector: React.FC<SpecimenInspectorProps> = ({
 
   const selectHotspot = (hs: AnatomyHotspot) => {
     setActiveHotspot(hs);
-    hydrophone.triggerBiolumChime(hs.wavelengthNm ?? specimen.wavelengthNm);
+    const wl = hs.wavelengthNm ?? specimen.wavelengthNm;
+    if (world === 'rainforest') {
+      rainforestAudio.triggerBotanicalChime(wl);
+    } else {
+      hydrophone.triggerBiolumChime(wl);
+    }
   };
 
   return (

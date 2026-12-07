@@ -1,9 +1,10 @@
 import React from 'react';
-import { ArrowUp, Anchor, Radio } from 'lucide-react';
+import { ArrowUp, Anchor, Radio, Trees } from 'lucide-react';
 
 interface ExpeditionEpilogueProps {
   onAscend: () => void;
   onTriggerSonar: () => void;
+  onSwitchToRainforest?: () => void;
 }
 
 const HISTORIC_DIVES = [
@@ -33,6 +34,7 @@ const HISTORIC_DIVES = [
 export const ExpeditionEpilogue: React.FC<ExpeditionEpilogueProps> = ({
   onAscend,
   onTriggerSonar,
+  onSwitchToRainforest,
 }) => {
   return (
     <section id="zone-challenger-deep" className="epilogue-section">
@@ -79,7 +81,14 @@ export const ExpeditionEpilogue: React.FC<ExpeditionEpilogueProps> = ({
             <span>Blow Ballast · Ascend to Surface</span>
           </button>
 
-          <button type="button" className="cta-secondary" onClick={onTriggerSonar}>
+          {onSwitchToRainforest && (
+            <button type="button" className="cta-secondary" onClick={onSwitchToRainforest}>
+              <Trees size={15} />
+              <span>Enter Rainforest World · SYLVANIS</span>
+            </button>
+          )}
+
+          <button type="button" className="cta-ghost" onClick={onTriggerSonar}>
             <Radio size={15} />
             <span>Ping Trench Floor</span>
           </button>
