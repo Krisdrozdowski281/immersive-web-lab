@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Flame, Thermometer } from 'lucide-react';
 import { HYDROTHERMAL_HOTSPOTS, AnatomyHotspot } from '../data/oceanData';
 import { hydrophone } from '../audio/HydrophoneEngine';
+import { resolveAssetUrl } from '../worlds/types';
 
 export const HydrothermalShowcase: React.FC = () => {
   const [activePin, setActivePin] = useState<AnatomyHotspot>(HYDROTHERMAL_HOTSPOTS[1]);
@@ -35,10 +36,10 @@ export const HydrothermalShowcase: React.FC = () => {
 
       <div className={`vent-stage ${thermalOverlay ? 'is-thermal' : ''}`}>
         <img
-          src="/images/hydrothermal-vent.jpg"
+          src={resolveAssetUrl('/images/hydrothermal-vent.jpg')}
           alt="Deep-sea hydrothermal black smoker chimney surrounded by giant Riftia tube worms"
           className="vent-photo"
-          loading="lazy"
+          decoding="async"
         />
 
         {/* Subtle Thermal FLIR Heat Signature Layer */}

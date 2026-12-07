@@ -121,3 +121,10 @@ export const PLANNED_CHAPTER_IV = {
 export function getSpecimensForZone<T extends Specimen>(specimens: T[], zoneId: string): T[] {
   return specimens.filter((s) => s.zoneId === zoneId);
 }
+
+/** Resolves public asset paths cleanly for both localhost (/) and GitHub Pages subpaths (./). */
+export function resolveAssetUrl(path: string): string {
+  if (!path || /^(https?:|data:|blob:)/.test(path)) return path;
+  const base = import.meta.env.BASE_URL || './';
+  return `${base.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
+}

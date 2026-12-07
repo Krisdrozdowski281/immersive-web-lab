@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, Eye, Crosshair } from 'lucide-react';
 import { Specimen, AnatomyHotspot } from '../data/oceanData';
-import { ExtensibleSpecimen, WorldTab } from '../worlds/types';
+import { ExtensibleSpecimen, WorldTab, resolveAssetUrl } from '../worlds/types';
 import { hydrophone } from '../audio/HydrophoneEngine';
 import { rainforestAudio } from '../audio/RainforestAudioEngine';
 import { astralisAudio, glacialisAudio, vulcanisAudio } from '../audio/WorldAudioEngines';
@@ -77,7 +77,7 @@ export const SpecimenInspector: React.FC<SpecimenInspectorProps> = ({
             <SpecimenCanvasArt visualId={animatedVisual} accentColor={specimen.accentColor} />
           ) : (
             <img
-              src={specimen.image}
+              src={resolveAssetUrl(specimen.image)}
               alt={`${specimen.commonName} (${specimen.scientificName})`}
               className="specimen-photo"
               decoding="async"

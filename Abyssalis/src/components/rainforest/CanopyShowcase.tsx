@@ -3,6 +3,7 @@ import { CloudRain, Droplets } from 'lucide-react';
 import { CANOPY_CATHEDRAL_HOTSPOTS } from '../../data/rainforestData';
 import { AnatomyHotspot } from '../../data/oceanData';
 import { rainforestAudio } from '../../audio/RainforestAudioEngine';
+import { resolveAssetUrl } from '../../worlds/types';
 
 export const CanopyShowcase: React.FC = () => {
   const [activePin, setActivePin] = useState<AnatomyHotspot>(CANOPY_CATHEDRAL_HOTSPOTS[1]);
@@ -36,10 +37,10 @@ export const CanopyShowcase: React.FC = () => {
 
       <div className={`vent-stage is-canopy-stage ${vaporOverlay ? 'is-vapor' : ''}`}>
         <img
-          src="/images/rainforest/canopy-cathedral.jpg"
+          src={resolveAssetUrl('/images/rainforest/canopy-cathedral.jpg')}
           alt="Amazonian rainforest canopy cathedral with emergent Ceiba trees and morning sunbeams"
           className="vent-photo"
-          loading="lazy"
+          decoding="async"
         />
 
         <div className="canopy-vapor-glow" aria-hidden="true" />
